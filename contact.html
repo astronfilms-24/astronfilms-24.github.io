@@ -20,9 +20,7 @@
     <meta name="twitter:image" content="https://www.astronfilms.com/assets/web/og-image.jpg">
     <link rel="icon" href="assets/web/brand/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/web/brand/mark-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/web/fonts/orbitron-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -55,17 +53,21 @@
             <div class="container">
                 <p class="eyebrow reveal">Contact us</p>
                 <h1 class="page-title reveal">Tell us about<br><span class="lime">your film.</span></h1>
-                <p class="page-sub reveal">Share the story, the timeline and what the film needs to do. We'll come back with how we would approach it.</p>
+                <p class="page-sub reveal">A few details are all we need to start. We read every enquiry personally and reply with how we would approach your project.</p>
             </div>
         </section>
 
         <section class="section contact">
             <div class="container contact-grid">
                 <div class="contact-info reveal">
-                    <p class="footer-label">Email</p>
-                    <a class="contact-mail" href="mailto:business@astronfilms.com">business@astronfilms.com</a>
+                    <p class="eyebrow">What happens next</p>
+                    <ol class="next-steps">
+                        <li><span>01</span><div><h3>You share the idea</h3><p>Tell us what you want to make. A few lines is enough.</p></div></li>
+                        <li><span>02</span><div><h3>We get in touch</h3><p>We ask the right questions and suggest an approach.</p></div></li>
+                        <li><span>03</span><div><h3>You get a proposal</h3><p>Scope, timeline and cost, clearly laid out before anything starts.</p></div></li>
+                    </ol>
                     <p class="footer-label">Studio</p>
-                    <p class="contact-line">Mumbai, India</p>
+                    <p class="contact-line">Mumbai, India. Working with clients everywhere.</p>
                     <p class="footer-label">Follow</p>
                     <ul class="socials" aria-label="Astron Films on social media">
                         <li><a href="https://www.instagram.com/astron.films/" target="_blank" rel="noopener">Instagram</a></li>
@@ -73,28 +75,52 @@
                         <li><a href="https://www.youtube.com/@AstronFilms" target="_blank" rel="noopener">YouTube</a></li>
                     </ul>
                 </div>
-                <form class="contact-form reveal" style="--delay:.1s" id="contactForm">
+                <form class="contact-form js-form reveal" style="--delay:.1s" data-kind="Enquiry">
+                    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
                     <div class="form-row">
                         <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
                         <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
                     </div>
                     <div class="form-row">
-                        <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
-                        <div class="form-group"><label for="service">What do you need?</label>
-                            <select id="service" name="service">
+                        <div class="form-group"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+                        <div class="form-group"><label for="company">Company <span class="opt">(optional)</span></label><input type="text" id="company" data-extra="Company" autocomplete="organization"></div>
+                    </div>
+                    <div class="form-group"><label for="service">What would you like to make?</label>
+                        <select id="service" name="service" required>
+                            <option value="">Choose one</option>
+                            <option value="Pre-visualisation">Pre-visualisation</option>
+                            <option value="Trailer or teaser">Trailer or teaser</option>
+                            <option value="Music video">Music video</option>
+                            <option value="Brand or ad film">Brand or ad film</option>
+                            <option value="Pitch visuals or key art">Pitch visuals or key art</option>
+                            <option value="Hybrid production">Hybrid production</option>
+                            <option value="Not sure yet">Not sure yet</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="timeline">Timeline <span class="opt">(optional)</span></label>
+                            <select id="timeline" data-extra="Timeline">
                                 <option value="">Choose one</option>
-                                <option value="Pre-visualisation">Pre-visualisation</option>
-                                <option value="Trailer or teaser">Trailer or teaser</option>
-                                <option value="Pitch visuals">Pitch visuals</option>
-                                <option value="Brand or ad film">Brand or ad film</option>
-                                <option value="Hybrid production">Hybrid production</option>
-                                <option value="Something else">Something else</option>
+                                <option>Within 2 weeks</option>
+                                <option>Within a month</option>
+                                <option>1 to 3 months</option>
+                                <option>Flexible</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="budget">Budget <span class="opt">(optional)</span></label>
+                            <select id="budget" data-extra="Budget">
+                                <option value="">Choose one</option>
+                                <option>Under &#8377;1 lakh</option>
+                                <option>&#8377;1 to 3 lakh</option>
+                                <option>&#8377;3 to 10 lakh</option>
+                                <option>Above &#8377;10 lakh</option>
+                                <option>Not sure yet</option>
                             </select>
                         </div>
                     </div>
-                    <div class="form-group"><label for="message">About the project</label><textarea id="message" name="message" rows="6" required></textarea></div>
+                    <div class="form-group"><label for="message">Tell us about the project</label><textarea id="message" name="message" rows="5" placeholder="The story, where it will be seen and anything we should know" required></textarea></div>
                     <button type="submit" class="btn btn-lime btn-block">Send enquiry</button>
-                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                    <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
@@ -117,7 +143,7 @@
                 <div>
                     <p class="footer-label">Studio</p>
                     <p>Mumbai, India</p>
-                    <a href="mailto:business@astronfilms.com">business@astronfilms.com</a>
+                    <a href="contact.html">Send an enquiry</a>
                 </div>
                 <div>
                     <p class="footer-label">Follow</p>

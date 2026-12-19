@@ -20,9 +20,7 @@
     <meta name="twitter:image" content="https://www.astronfilms.com/assets/web/og-image.jpg">
     <link rel="icon" href="assets/web/brand/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/web/brand/mark-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/web/fonts/orbitron-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -55,29 +53,55 @@
             <div class="container">
                 <p class="eyebrow reveal">Careers</p>
                 <h1 class="page-title reveal">Make cinema<br><span class="lime">with us.</span></h1>
-                <p class="page-sub reveal">We are a small team and we grow project by project. There are no open roles right now, but we are always glad to meet people who care about frames as much as we do.</p>
+                <p class="page-sub reveal">We work with a trusted circle of freelance artists and collaborators, and bring in new talent as projects grow. If your work holds up on a big screen, we would like to see it.</p>
             </div>
         </section>
 
         <section class="section careers">
-            <div class="container careers-grid">
-                <div class="reveal">
-                    <p class="eyebrow">Who we look for</p>
-                    <h2 class="section-title">Freelancers and collaborators</h2>
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Freelancers and collaborators</p>
+                    <h2 class="section-title">Who we look for</h2>
                 </div>
-                <ul class="who-list reveal" style="--delay:.1s">
-                    <li><strong>AI artists</strong><span>with a strong eye for light, lens and composition</span></li>
-                    <li><strong>Editors</strong><span>who cut trailers and short films with rhythm</span></li>
-                    <li><strong>Sound designers and composers</strong><span>for trailers and brand films</span></li>
-                    <li><strong>Writers</strong><span>for scripts, voiceovers and pitch decks</span></li>
-                </ul>
+                <div class="role-grid">
+                    <article class="role reveal"><span class="role-num">01</span><h3>AI artists</h3><p>A strong eye for light, lens and composition, and the patience to hold a look across a whole film.</p></article>
+                    <article class="role reveal" style="--delay:.06s"><span class="role-num">02</span><h3>Editors</h3><p>Trailer and short-film editors who cut with rhythm and know when to hold a frame.</p></article>
+                    <article class="role reveal" style="--delay:.12s"><span class="role-num">03</span><h3>Sound designers and composers</h3><p>Original scores and sound that give a trailer or brand film its weight.</p></article>
+                    <article class="role reveal" style="--delay:.18s"><span class="role-num">04</span><h3>Writers</h3><p>Scripts, voiceovers and pitch decks that make a story land in seconds.</p></article>
+                </div>
             </div>
         </section>
         <section class="section apply">
-            <div class="container apply-box reveal">
-                <h2 class="section-title">How to reach us</h2>
-                <p>Email a short note and a link to your best work (a reel, portfolio or a few frames). Please don't send large attachments. We read everything and reply when there is a fit.</p>
-                <a class="contact-mail" href="mailto:business@astronfilms.com?subject=Careers%20at%20Astron%20Films">business@astronfilms.com</a>
+            <div class="container contact-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Apply</p>
+                    <h2 class="section-title">Show us<br><span class="lime">your best work.</span></h2>
+                    <p class="apply-note">Send a link to a reel or portfolio. We review every application and get in touch when a project fits your skills.</p>
+                </div>
+                <form class="contact-form js-form reveal" style="--delay:.1s" data-kind="Careers">
+                    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="c-name">Name</label><input type="text" id="c-name" name="name" autocomplete="name" required></div>
+                        <div class="form-group"><label for="c-email">Email</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="c-role">Role</label>
+                            <select id="c-role" name="service" required>
+                                <option value="">Choose one</option>
+                                <option value="Careers: AI artist">AI artist</option>
+                                <option value="Careers: Editor">Editor</option>
+                                <option value="Careers: Sound or music">Sound designer or composer</option>
+                                <option value="Careers: Writer">Writer</option>
+                                <option value="Careers: Other">Something else</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label for="c-phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="c-phone" name="phone" autocomplete="tel"></div>
+                    </div>
+                    <div class="form-group"><label for="c-link">Portfolio or reel link</label><input type="url" id="c-link" data-extra="Portfolio" placeholder="https://" required></div>
+                    <div class="form-group"><label for="c-msg">A few lines about you</label><textarea id="c-msg" name="message" rows="4" required></textarea></div>
+                    <button type="submit" class="btn btn-lime btn-block">Send application</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
     </main>
@@ -106,7 +130,7 @@
                 <div>
                     <p class="footer-label">Studio</p>
                     <p>Mumbai, India</p>
-                    <a href="mailto:business@astronfilms.com">business@astronfilms.com</a>
+                    <a href="contact.html">Send an enquiry</a>
                 </div>
                 <div>
                     <p class="footer-label">Follow</p>

@@ -111,32 +111,44 @@
     });
     }
 
-    // Contact form (sends to the existing Google Apps Script)
-    var form = document.getElementById('contactForm');
-    if (form) {
-    var statusEl = document.getElementById('formStatus');
+    // Forms: enquiry and careers (sent to the Google Apps Script)
     var scriptURL = 'https://script.google.com/macros/s/AKfycbylaVk0t-G8ONYTOTFDXBtnFGuIiE-Q494C1tGXvxVA-v-ccxsHH97DjRgKrQ4DGzlm/exec';
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var btn = form.querySelector('button[type="submit"]');
-        var label = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = 'Sending...';
-        statusEl.className = 'form-status';
-        statusEl.textContent = '';
-        fetch(scriptURL, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
-            .then(function () {
-                statusEl.className = 'form-status ok';
-                statusEl.textContent = 'Thank you. Your enquiry has been sent, and we will be in touch.';
-                form.reset();
-            })
-            .catch(function () {
-                statusEl.textContent = 'Something went wrong. Please email business@astronfilms.com instead.';
-            })
-            .then(function () {
-                btn.disabled = false;
-                btn.textContent = label;
+    document.querySelectorAll('.js-form').forEach(function (form) {
+        var statusEl = form.querySelector('.form-status');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = form.querySelector('button[type="submit"]');
+            var label = btn.textContent;
+            // Spam trap: real visitors never fill the hidden field
+            var trap = form.querySelector('input[name="website"]');
+            if (trap && trap.value) { form.reset(); statusEl.className = 'form-status ok'; statusEl.textContent = 'Thank you.'; return; }
+
+            var data = new FormData(form);
+            data.delete('website');
+            var extras = [];
+            form.querySelectorAll('[data-extra]').forEach(function (f) {
+                if (f.value) extras.push(f.getAttribute('data-extra') + ': ' + f.value);
             });
+            extras.push('Form: ' + (form.getAttribute('data-kind') || 'Enquiry'));
+            data.set('message', (data.get('message') || '') + '\n\n' + extras.join('\n'));
+            if (!data.get('phone')) data.set('phone', 'Not given');
+
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            statusEl.className = 'form-status';
+            statusEl.textContent = '';
+            fetch(scriptURL, { method: 'POST', body: data, mode: 'no-cors' })
+                .then(function () {
+                    statusEl.className = 'form-status ok';
+                    statusEl.textContent = form.getAttribute('data-kind') === 'Careers'
+                        ? 'Thank you. Your application has been received.'
+                        : 'Thank you. Your enquiry has been received, and we will be in touch.';
+                    form.reset();
+                })
+                .catch(function () {
+                    statusEl.textContent = 'Something went wrong. Please try again in a moment.';
+                })
+                .then(function () { btn.disabled = false; btn.textContent = label; });
+        });
     });
-    }
 })();
