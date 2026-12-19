@@ -742,3 +742,4 @@ ul, ol { list-style: none; }
 .keyart-desc{max-width:520px;opacity:.85;line-height:1.7}
 .keyart-rel{opacity:.55;font-size:14px;margin-top:22px}
 @media (max-width:760px){.keyart-grid{grid-template-columns:1fr}.keyart-poster{max-width:420px}}
+
