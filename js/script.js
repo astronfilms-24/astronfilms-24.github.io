@@ -161,7 +161,10 @@
     box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+(title||'Film')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     m.hidden=false; document.body.style.overflow='hidden'; m.querySelector('.vmodal-close').focus(); }
   function close(){ box.innerHTML=''; m.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
-  document.addEventListener('click',e=>{ const b=e.target.closest('button[data-yt]'); if(b){ e.preventDefault(); open(b.dataset.yt,b.dataset.title,b.dataset.vertical);} });
+  function openMp4(src,title){ last=document.activeElement; box.classList.remove('is-vertical');
+    box.innerHTML='<video src="'+src+'" controls autoplay playsinline title="'+(title||'Film')+'" style="width:100%;height:100%;background:#000"></video>';
+    m.hidden=false; document.body.style.overflow='hidden'; m.querySelector('.vmodal-close').focus(); }
+  document.addEventListener('click',e=>{ const b=e.target.closest('button[data-yt],button[data-mp4]'); if(!b) return; e.preventDefault(); if(b.dataset.mp4) openMp4(b.dataset.mp4,b.dataset.title); else open(b.dataset.yt,b.dataset.title,b.dataset.vertical); });
   m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('.vmodal-close')) close(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) close(); });
 })();
