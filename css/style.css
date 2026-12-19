@@ -699,3 +699,4 @@ ul, ol { list-style: none; }
 /* Contact page labels in lime */
 .lime-label{color:#E6FF40!important}
 .logo-kauntech img,.logo-voltairtech img{height:30px}@media(max-width:640px){.logo-kauntech img,.logo-voltairtech img{height:24px}}
+.logo-kauntech img{height:28px}.logo-voltairtech img{height:26px}@media(max-width:640px){.logo-kauntech img{height:22px}.logo-voltairtech img{height:20px}}
