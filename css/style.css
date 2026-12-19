@@ -600,3 +600,5 @@ ul, ol { list-style: none; }
 @keyframes logoroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - clamp(28px,3.5vw,55px)))}}
 @media (max-width:640px){.logo-item img{height:26px}.logo-dewars img{height:34px}.logo-falcon img{height:36px}.logo-nischint img{height:44px}.logo-text{font-size:15px}}
 .logo-text{font-size:15px;letter-spacing:.08em}
+.logo-item.logo-text{display:block;height:auto;font-size:16px;line-height:1.1;letter-spacing:.05em;text-align:center}
+.logo-text small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#A8A3A3;margin-top:5px}
