@@ -97,6 +97,7 @@
         document.body.style.overflow = '';
         if (lastFocus) lastFocus.focus();
     }
+    if (lb) {
     frames.forEach(function (f, i) { f.addEventListener('click', function () { openLb(i); }); });
     document.getElementById('lbClose').addEventListener('click', closeLb);
     document.getElementById('lbPrev').addEventListener('click', function () { show(current - 1); });
@@ -108,9 +109,11 @@
         if (e.key === 'ArrowLeft') show(current - 1);
         if (e.key === 'ArrowRight') show(current + 1);
     });
+    }
 
     // Contact form (sends to the existing Google Apps Script)
     var form = document.getElementById('contactForm');
+    if (form) {
     var statusEl = document.getElementById('formStatus');
     var scriptURL = 'https://script.google.com/macros/s/AKfycbylaVk0t-G8ONYTOTFDXBtnFGuIiE-Q494C1tGXvxVA-v-ccxsHH97DjRgKrQ4DGzlm/exec';
     form.addEventListener('submit', function (e) {
@@ -135,4 +138,5 @@
                 btn.textContent = label;
             });
     });
+    }
 })();

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact us | Astron Films</title>
+    <meta name="description" content="Start a project with Astron Films.">
+    <meta name="theme-color" content="#0B0B0B">
+    <link rel="canonical" href="https://www.astronfilms.com/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Astron Films">
+    <meta property="og:title" content="Contact us | Astron Films">
+    <meta property="og:description" content="Start a project with Astron Films.">
+    <meta property="og:url" content="https://www.astronfilms.com/contact.html">
+    <meta property="og:image" content="https://www.astronfilms.com/assets/web/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.astronfilms.com/assets/web/og-image.jpg">
+    <link rel="icon" href="assets/web/brand/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/web/brand/mark-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header id="navbar" class="navbar scrolled solid">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="Astron Films home">
+                <img src="assets/web/brand/mark-96.png" alt="" width="34" height="34">
+                <span class="wordmark">ASTRON <span>FILMS</span></span>
+            </a>
+            <nav class="nav-menu" id="navMenu" aria-label="Main">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="work.html" class="nav-link">Work</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="careers.html" class="nav-link">Careers</a>
+                <a href="contact.html" class="nav-link nav-cta active">Contact us</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow reveal">Contact us</p>
+                <h1 class="page-title reveal">Tell us about<br><span class="lime">your film.</span></h1>
+                <p class="page-sub reveal">Share the story, the timeline and what the film needs to do. We'll come back with how we would approach it.</p>
+            </div>
+        </section>
+
+        <section class="section contact">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <p class="footer-label">Email</p>
+                    <a class="contact-mail" href="mailto:business@astronfilms.com">business@astronfilms.com</a>
+                    <p class="footer-label">Studio</p>
+                    <p class="contact-line">Mumbai, India</p>
+                    <p class="footer-label">Follow</p>
+                    <ul class="socials" aria-label="Astron Films on social media">
+                        <li><a href="https://www.instagram.com/astron.films/" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/astron-films/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://www.youtube.com/@AstronFilms" target="_blank" rel="noopener">YouTube</a></li>
+                    </ul>
+                </div>
+                <form class="contact-form reveal" style="--delay:.1s" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
+                        <div class="form-group"><label for="service">What do you need?</label>
+                            <select id="service" name="service">
+                                <option value="">Choose one</option>
+                                <option value="Pre-visualisation">Pre-visualisation</option>
+                                <option value="Trailer or teaser">Trailer or teaser</option>
+                                <option value="Pitch visuals">Pitch visuals</option>
+                                <option value="Brand or ad film">Brand or ad film</option>
+                                <option value="Hybrid production">Hybrid production</option>
+                                <option value="Something else">Something else</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label for="message">About the project</label><textarea id="message" name="message" rows="6" required></textarea></div>
+                    <button type="submit" class="btn btn-lime btn-block">Send enquiry</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="footer-logo" aria-label="Astron Films home">
+                <img src="assets/web/brand/logo-full.png" alt="Astron Films" width="120" height="105" loading="lazy">
+            </a>
+            <div class="footer-cols">
+                <div>
+                    <p class="footer-label">Explore</p>
+                    <a href="work.html">Work</a>
+                    <a href="services.html">Services</a>
+                    <a href="about.html">About</a>
+                    <a href="careers.html">Careers</a>
+                    <a href="contact.html">Contact us</a>
+                </div>
+                <div>
+                    <p class="footer-label">Studio</p>
+                    <p>Mumbai, India</p>
+                    <a href="mailto:business@astronfilms.com">business@astronfilms.com</a>
+                </div>
+                <div>
+                    <p class="footer-label">Follow</p>
+                    <a href="https://www.instagram.com/astron.films/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.linkedin.com/company/astron-films/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.youtube.com/@AstronFilms" target="_blank" rel="noopener">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Astron Films</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
