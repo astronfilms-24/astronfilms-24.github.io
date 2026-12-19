@@ -655,3 +655,30 @@ ul, ol { list-style: none; }
 .mid-cta{padding:clamp(56px,8vw,110px) 0;background:radial-gradient(120% 140% at 100% 0%,rgba(230,255,64,.10),transparent 55%),#121111;border-top:1px solid #3A3636;border-bottom:1px solid #3A3636}
 .mid-cta-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
 .mid-cta-actions{display:flex;gap:14px;flex-wrap:wrap}
+/* Frames: 15% dim, full on hover */
+.marquee .strip-frame img{filter:brightness(.85)}
+.marquee .strip-frame:hover img{filter:brightness(1)}
+/* Image hero with camera viewfinder graphic */
+.page-hero--image{position:relative;overflow:hidden;isolation:isolate;min-height:78vh;display:flex;align-items:flex-end}
+.page-hero-bg{position:absolute;inset:0;z-index:-2}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.85);animation:kenburns 24s ease-in-out infinite alternate}
+.page-hero--image::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,11,.85) 0%,rgba(11,11,11,.35) 60%,rgba(11,11,11,.2)),linear-gradient(0deg,#0B0B0B 0%,transparent 35%)}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,-1%)}}
+.viewfinder{position:absolute;inset:clamp(88px,10vh,110px) clamp(18px,4vw,48px) clamp(18px,4vw,40px);pointer-events:none;font:500 11px/1 Inter,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.75)}
+.viewfinder i{position:absolute;width:34px;height:34px;border-color:#E6FF40;border-style:solid;opacity:.85}
+.viewfinder i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}
+.viewfinder i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}
+.viewfinder i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}
+.viewfinder i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
+.vf-rec{position:absolute;top:14px;right:52px;display:flex;align-items:center;gap:8px}
+.vf-rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(2,start) infinite}
+.vf-tc{position:absolute;bottom:14px;right:52px;font-variant-numeric:tabular-nums}
+.vf-meta{position:absolute;top:14px;left:52px}
+@keyframes blink{to{visibility:hidden}}
+@media (max-width:640px){.vf-meta,.vf-tc{display:none}.page-hero--image{min-height:64vh}}
+/* Viewfinder corner marks on role cards */
+.role{position:relative}
+.role::before,.role::after{content:"";position:absolute;width:18px;height:18px;border-color:#E6FF40;border-style:solid;opacity:0;transition:opacity .4s,transform .4s}
+.role::before{top:10px;left:10px;border-width:2px 0 0 2px;transform:translate(6px,6px)}
+.role::after{bottom:10px;right:10px;border-width:0 2px 2px 0;transform:translate(-6px,-6px)}
+.role:hover::before,.role:hover::after{opacity:1;transform:none}

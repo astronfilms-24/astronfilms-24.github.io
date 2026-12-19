@@ -193,3 +193,8 @@
   t.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&e.shiftKey){ t.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
   t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){t.scrollBy({left:400,behavior:'smooth'});} if(e.key==='ArrowLeft'){t.scrollBy({left:-400,behavior:'smooth'});} });
 })();
+
+/* Viewfinder timecode */
+(function(){const el=document.querySelector('[data-tc]');if(!el)return;const t0=performance.now();
+function p(n){return String(n).padStart(2,'0')}
+(function tick(){const f=Math.floor((performance.now()-t0)/1000*24);el.textContent=p(Math.floor(f/86400))+':'+p(Math.floor(f/1440)%60)+':'+p(Math.floor(f/24)%60)+':'+p(f%24);requestAnimationFrame(tick)})();})();
