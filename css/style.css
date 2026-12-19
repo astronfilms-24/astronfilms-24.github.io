@@ -631,3 +631,8 @@ ul, ol { list-style: none; }
 .founder-text p:not(.founder-role){margin:0 0 16px;line-height:1.7}
 .founder-text .text-link{margin-top:10px;display:inline-flex}
 @media (max-width:900px){.founder-grid{grid-template-columns:1fr}.founder-photo{max-width:280px}}
+/* True-colour images: 5% dim, full on hover */
+.marquee .strip-frame img,.trust-card img,.founder-photo>img,.strip-frame img{filter:brightness(.95)}
+.marquee .strip-frame:hover img,.trust-card:hover img,.founder-photo:hover>img,.strip-frame:hover img{filter:brightness(1)}
+.trust-card::after{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.78))}
+.trust-card h3,.trust-card p{text-shadow:0 1px 12px rgba(0,0,0,.6)}
