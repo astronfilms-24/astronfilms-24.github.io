@@ -1,231 +1,138 @@
-/* ============================================
-   ASTRON FILMS — Script
-   ============================================ */
+/* ASTRON FILMS */
+(function () {
+    'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // --- Advanced Security Measures ---
-    // Disable right-click globally
-    document.addEventListener('contextmenu', (e) => {
-        e.preventDefault();
-        return false;
+    // Discourage casual saving of artwork (right-click and drag on images only)
+    document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('img, video, .frame, .yt-frame')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) {
+        if (e.target.closest('img, video')) e.preventDefault();
     });
 
-    // Disable keyboard shortcuts for saving/viewing source
-    document.addEventListener('keydown', (e) => {
-        // Disable Ctrl+S, Ctrl+U, Ctrl+Shift+I, F12
-        if (
-            (e.ctrlKey && (e.key === 's' || e.key === 'u' || e.key === 'S' || e.key === 'U')) ||
-            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
-            (e.key === 'F12')
-        ) {
-            e.preventDefault();
-            return false;
-        }
-    });
-
-    // Disable dragstart globally
-    document.addEventListener('dragstart', (e) => {
-        e.preventDefault();
-        return false;
-    });
-
-    // --- Preloader ---
-    const preloader = document.getElementById('preloader');
-    window.addEventListener('load', () => {
-        setTimeout(() => preloader.classList.add('hidden'), 800);
-    });
-    // Fallback if load doesn't fire
-    setTimeout(() => preloader.classList.add('hidden'), 3000);
-
-    // --- Navbar scroll effect ---
-    const navbar = document.getElementById('navbar');
-    const onScroll = () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 60);
-    };
+    // Navbar background on scroll
+    var navbar = document.getElementById('navbar');
+    function onScroll() { navbar.classList.toggle('scrolled', window.scrollY > 40); }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // --- Hamburger menu ---
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('navMenu');
+    // Mobile menu
+    var hamburger = document.getElementById('hamburger');
+    var navMenu = document.getElementById('navMenu');
+    function setMenu(open) {
+        hamburger.classList.toggle('active', open);
+        navMenu.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+    hamburger.addEventListener('click', function () { setMenu(!navMenu.classList.contains('open')); });
+    navMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
+    // Hero video: pause when reduced motion is on
+    var heroVideo = document.querySelector('.hero-video');
+    function syncHero() {
+        if (!heroVideo) return;
+        if (reduceMotion.matches) { heroVideo.pause(); }
+        else { var p = heroVideo.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    syncHero();
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncHero);
+
+    // Reveal on scroll
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduceMotion.matches) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+    } else {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // YouTube: load the player only when clicked (keeps the page fast)
+    document.querySelectorAll('.yt-frame').forEach(function (frame) {
+        function load() {
+            if (frame.querySelector('iframe')) return;
+            var id = frame.getAttribute('data-yt');
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+            iframe.title = frame.getAttribute('data-title') || 'Astron Films video';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+            iframe.allowFullscreen = true;
+            frame.appendChild(iframe);
+            var btn = frame.querySelector('.yt-play');
+            if (btn) btn.remove();
+            if (heroVideo) heroVideo.pause();
+        }
+        frame.addEventListener('click', load);
     });
 
-    // Close menu on link click
-    navMenu.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        });
-    });
-
-    // --- Smooth scroll for anchor links ---
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', (e) => {
-            e.preventDefault();
-            const target = document.querySelector(anchor.getAttribute('href'));
-            if (target) {
-                const offset = 80;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({ top, behavior: 'smooth' });
-            }
-        });
-    });
-
-    // --- Scroll reveal with Intersection Observer ---
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // --- Showreel video hover play ---
-    document.querySelectorAll('.showreel-item').forEach(item => {
-        const video = item.querySelector('video');
-        if (!video) return;
-
-        item.addEventListener('mouseenter', () => {
-            video.play().catch(() => { });
-            item.querySelector('.showreel-overlay').style.opacity = '0';
-        });
-        item.addEventListener('mouseleave', () => {
-            video.pause();
-            video.currentTime = 0;
-            item.querySelector('.showreel-overlay').style.opacity = '1';
-        });
-        // Touch: toggle play on click
-        item.addEventListener('click', () => {
-            if (video.paused) {
-                video.play().catch(() => { });
-                item.querySelector('.showreel-overlay').style.opacity = '0';
-            } else {
-                video.pause();
-                item.querySelector('.showreel-overlay').style.opacity = '1';
-            }
-        });
-    });
-
-    // --- Lightbox for gallery images ---
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lightboxPrev = document.getElementById('lightboxPrev');
-    const lightboxNext = document.getElementById('lightboxNext');
-    let currentImages = [];
-    let currentIndex = 0;
-
-    // Collect all gallery images
-    const allGalleryItems = document.querySelectorAll('.gallery-item img');
-    const galleryImgs = Array.from(allGalleryItems);
-
-    allGalleryItems.forEach((img, index) => {
-        img.style.cursor = 'zoom-in';
-        img.addEventListener('click', () => {
-            currentImages = galleryImgs;
-            currentIndex = index;
-            openLightbox(img.src);
-        });
-    });
-
-    function openLightbox(src) {
-        lightboxImg.src = src;
-        lightbox.classList.add('active');
+    // Lightbox for frames
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var current = 0;
+    var lastFocus = null;
+    function show(i) {
+        current = (i + frames.length) % frames.length;
+        var f = frames[current];
+        lbImg.src = f.getAttribute('data-full');
+        lbImg.alt = f.querySelector('img').alt;
+    }
+    function openLb(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        lb.hidden = false;
         document.body.style.overflow = 'hidden';
+        document.getElementById('lbClose').focus();
     }
-
-    function closeLightbox() {
-        lightbox.classList.remove('active');
+    function closeLb() {
+        lb.hidden = true;
+        lbImg.src = '';
         document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
     }
-
-    function navigateLightbox(dir) {
-        currentIndex = (currentIndex + dir + currentImages.length) % currentImages.length;
-        lightboxImg.src = currentImages[currentIndex].src;
-    }
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
-    lightboxNext.addEventListener('click', () => navigateLightbox(1));
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
+    frames.forEach(function (f, i) { f.addEventListener('click', function () { openLb(i); }); });
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', function () { show(current - 1); });
+    document.getElementById('lbNext').addEventListener('click', function () { show(current + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
     });
 
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('active')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') navigateLightbox(-1);
-        if (e.key === 'ArrowRight') navigateLightbox(1);
-    });
-
-    // --- Counter animation for stats ---
-    const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-    const counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                const target = parseInt(el.getAttribute('data-target'));
-                animateCounter(el, target);
-                counterObserver.unobserve(el);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    statNumbers.forEach(el => counterObserver.observe(el));
-
-    function animateCounter(el, target) {
-        const duration = 1500;
-        const start = performance.now();
-        const step = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-            el.textContent = Math.round(target * eased) + '+';
-            if (progress < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    }
-
-    // --- Contact form handler ---
-    const contactForm = document.getElementById('contactForm');
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbylaVk0t-G8ONYTOTFDXBtnFGuIiE-Q494C1tGXvxVA-v-ccxsHH97DjRgKrQ4DGzlm/exec';
-
-    contactForm.addEventListener('submit', (e) => {
+    // Contact form (sends to the existing Google Apps Script)
+    var form = document.getElementById('contactForm');
+    var statusEl = document.getElementById('formStatus');
+    var scriptURL = 'https://script.google.com/macros/s/AKfycbylaVk0t-G8ONYTOTFDXBtnFGuIiE-Q494C1tGXvxVA-v-ccxsHH97DjRgKrQ4DGzlm/exec';
+    form.addEventListener('submit', function (e) {
         e.preventDefault();
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.textContent;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-
-        const formData = new FormData(contactForm);
-
-        fetch(scriptURL, {
-            method: 'POST',
-            body: formData,
-            mode: 'no-cors' // Google Apps Script usually needs this or returns CORS error even if it succeeds
-        })
-            .then(() => {
-                alert('Thank you! Your message has been sent successfully.');
-                contactForm.reset();
+        var btn = form.querySelector('button[type="submit"]');
+        var label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+        fetch(scriptURL, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+            .then(function () {
+                statusEl.className = 'form-status ok';
+                statusEl.textContent = 'Thank you. Your enquiry has been sent, and we will be in touch.';
+                form.reset();
             })
-            .catch(error => {
-                console.error('Error!', error.message);
-                alert('There was an error sending your message. Please try again.');
+            .catch(function () {
+                statusEl.textContent = 'Something went wrong. Please email business@astronfilms.com instead.';
             })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalBtnText;
+            .then(function () {
+                btn.disabled = false;
+                btn.textContent = label;
             });
     });
-
-});
+})();
