@@ -711,3 +711,4 @@ ul, ol { list-style: none; }
 .section.who{background-image:radial-gradient(80% 110% at 0% 100%,rgba(230,255,64,.06),transparent 55%)}
 .section{padding-top:clamp(48px,5.5vw,76px)!important;padding-bottom:clamp(48px,5.5vw,76px)!important}.section.process{padding-top:0!important}.mid-cta{padding:clamp(48px,5.5vw,76px) 0}
 .logo-item{height:76px}.logo-athashrikatha img{height:60px}.logo-hardikgajjar img{height:64px}@media(max-width:640px){.logo-athashrikatha img{height:46px}.logo-hardikgajjar img{height:48px}}
+.logo-kauntech img{height:32px}.logo-voltairtech img{height:30px}@media(max-width:640px){.logo-kauntech img{height:24px}.logo-voltairtech img{height:22px}}
