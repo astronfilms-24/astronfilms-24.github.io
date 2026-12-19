@@ -725,3 +725,9 @@ ul, ol { list-style: none; }
 .logo-kauntech img{height:28px}.logo-voltairtech img{height:26px}}
 .logo-kauntech img{height:32px}.logo-voltairtech img{height:28px}.logo-nischint img{height:70px}
 .logo-hardikgajjar img{height:60px}@media(max-width:640px){.logo-hardikgajjar img{height:42px}}
+/* Seamless logo loop: 4 identical sets, spacing on items so -50% lands exactly on a repeat */
+.logo-track{gap:0;animation:logoloop 60s linear infinite}
+.logo-item{margin-right:clamp(56px,6vw,96px)}
+@keyframes logoloop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.logo-hardikgajjar img{height:112px}
+@media(max-width:640px){.logo-hardikgajjar img{height:78px}}
