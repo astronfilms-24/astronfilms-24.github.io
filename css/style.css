@@ -585,3 +585,7 @@ ul, ol { list-style: none; }
 .client-list span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#A8A3A3}
 .client-list li:hover strong{color:#E6FF40}
 .vmodal-frame.is-vertical{width:auto;height:min(86vh,1000px);aspect-ratio:9/16}
+.pi-title{font-size:clamp(20px,2.9vw,40px);font-weight:500;letter-spacing:.02em}
+@media (hover:none),(max-width:820px){.pi-title{font-size:17px}}
+.client-list{gap:26px 56px}
+.client-list strong{font-size:clamp(17px,1.8vw,24px);font-weight:500}
