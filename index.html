@@ -58,7 +58,7 @@
                 <h1 class="hero-title reveal">Transforming ideas<br><span class="lime">into cinematic visuals.</span></h1>
                 <p class="hero-sub reveal">Astron Films helps filmmakers, brands and storytellers create cinematic AI visuals, combining generative technology with film production expertise.</p>
                 <div class="hero-actions reveal">
-                    <a href="#showreel" class="btn btn-lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg> Watch the showreel</a>
+                    <button type="button" class="btn btn-lime" data-yt="GH-2VrGlFJA" data-title="Showreel 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg> Watch the showreel</button>
                     <a href="contact.html" class="btn btn-ghost">Start a project</a>
                 </div>
             </div>
@@ -73,38 +73,46 @@
             </div>
         </section>
 
-        <section id="showreel" class="section showreel">
+        <section class="section pindex" id="films">
+            <div class="pi-stage" aria-hidden="true"><video muted loop playsinline preload="none"></video><img alt=""></div>
             <div class="container">
                 <div class="section-head reveal">
-                    <p class="eyebrow">Showreel 2026</p>
-                    <h2 class="section-title">Eighty seconds of what we do.</h2>
+                    <p class="eyebrow">Selected work</p>
+                    <h2 class="section-title">Films</h2>
+                    <p class="section-note"><span class="on-fine">Hover a title to preview it. Click to watch the full film.</span><span class="on-touch">Tap a title to watch the full film.</span></p>
                 </div>
-                <div class="yt-frame yt-frame--hero reveal" data-yt="GH-2VrGlFJA" data-title="Astron Films Showreel 2026">
-                    <img src="https://i.ytimg.com/vi/GH-2VrGlFJA/maxresdefault.jpg" alt="Astron Films Showreel 2026" loading="lazy" width="1280" height="720">
-                    <button class="yt-play" aria-label="Play Astron Films Showreel 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></button>
-                    <span class="yt-meta">Showreel 2026 &middot; 1:20</span>
-                </div>
+                <ol class="pi-list">
+                    <li class="pi-row reveal" data-video="assets/web/previews/showreel.mp4" data-poster="assets/web/previews/showreel.jpg">
+                        <button class="pi-link" type="button" data-yt="GH-2VrGlFJA" data-title="Showreel 2026">
+                            <span class="pi-num">01</span>
+                            <span class="pi-title">Showreel 2026</span>
+                            <span class="pi-meta">Showreel &middot; 2026</span>
+                        </button>
+                    </li>
+                    <li class="pi-row reveal" data-video="assets/web/previews/eclipse.mp4" data-poster="assets/web/previews/eclipse.jpg">
+                        <button class="pi-link" type="button" data-yt="eZMLxB8mbGc" data-title="The Eclipse Princess">
+                            <span class="pi-num">02</span>
+                            <span class="pi-title">The Eclipse Princess</span>
+                            <span class="pi-meta">AI trailer &middot; 2026</span>
+                        </button>
+                    </li>
+                    <li class="pi-row reveal" data-video="assets/web/previews/mountains.mp4" data-poster="assets/web/previews/mountains.jpg">
+                        <button class="pi-link" type="button" data-yt="VfTK752k-Rk" data-title="Mountains Calling">
+                            <span class="pi-num">03</span>
+                            <span class="pi-title">Mountains Calling</span>
+                            <span class="pi-meta">Spec ad &middot; 2026</span>
+                        </button>
+                    </li>
+                    <li class="pi-row reveal" data-poster="assets/web/stills/noir-street.webp">
+                        <div class="pi-link pi-link--soon" aria-disabled="true">
+                            <span class="pi-num">04</span>
+                            <span class="pi-title">Passenger</span>
+                            <span class="pi-meta">Concept film &middot; Coming soon</span>
+                        </div>
+                    </li>
+                </ol>
             </div>
-        </section>
-
-        <section class="section frames">
-            <div class="container">
-                <div class="section-head section-head--split reveal">
-                    <div>
-                        <p class="eyebrow">Selected work</p>
-                        <h2 class="section-title">Every frame is lit<br>before it is made.</h2>
-                    </div>
-                    <a href="work.html" class="text-link">See all work</a>
-                </div>
-                <div class="frame-grid">
-                <button class="frame frame--wide reveal" data-full="assets/web/stills/pyramid-storm.webp"><img src="assets/web/stills/pyramid-storm-sm.webp" alt="A lone figure walks toward a pyramid through a sandstorm" loading="lazy"></button>
-                <button class="frame reveal" data-full="assets/web/stills/officer.webp"><img src="assets/web/stills/officer-sm.webp" alt="Close-up of a police officer at night" loading="lazy"></button>
-                <button class="frame reveal" data-full="assets/web/stills/storm-boat.webp"><img src="assets/web/stills/storm-boat-sm.webp" alt="A small boat under glowing storm clouds" loading="lazy"></button>
-                <button class="frame reveal" data-full="assets/web/stills/sepoy-1857.webp"><img src="assets/web/stills/sepoy-1857-sm.webp" alt="A soldier in 1857 uniform aims a rifle" loading="lazy"></button>
-                <button class="frame frame--wide reveal" data-full="assets/web/stills/canyon-structure.webp"><img src="assets/web/stills/canyon-structure-sm.webp" alt="A vast structure hovering over a canyon" loading="lazy"></button>
-                <button class="frame reveal" data-full="assets/web/stills/night-shelter.webp"><img src="assets/web/stills/night-shelter-sm.webp" alt="An elderly woman in a dim room at night" loading="lazy"></button>
-                </div>
-            </div>
+            <div class="pi-cursor" aria-hidden="true">Play</div>
         </section>
 
         <section class="section services">
@@ -152,6 +160,10 @@
         </section>
     </main>
 
+    <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Film player" hidden>
+        <button class="vmodal-close" aria-label="Close player">&times;</button>
+        <div class="vmodal-frame"></div>
+    </div>
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Frame viewer" hidden>
         <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
         <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous frame">&#8249;</button>

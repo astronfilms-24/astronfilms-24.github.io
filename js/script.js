@@ -6,7 +6,7 @@
 
     // Discourage casual saving of artwork (right-click and drag on images only)
     document.addEventListener('contextmenu', function (e) {
-        if (e.target.closest('img, video, .frame, .yt-frame')) e.preventDefault();
+        if (e.target.closest('img, video, .frame, .strip-frame, .yt-frame')) e.preventDefault();
     });
     document.addEventListener('dragstart', function (e) {
         if (e.target.closest('img, video')) e.preventDefault();
@@ -73,7 +73,7 @@
     });
 
     // Lightbox for frames
-    var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.frame, .strip-frame'));
     var lb = document.getElementById('lightbox');
     var lbImg = document.getElementById('lbImg');
     var current = 0;
@@ -151,4 +151,45 @@
                 .then(function () { btn.disabled = false; btn.textContent = label; });
         });
     });
+})();
+
+/* ---------- Video modal ---------- */
+(function(){
+  const m=document.getElementById('vmodal'); if(!m) return;
+  const box=m.querySelector('.vmodal-frame'); let last=null;
+  function open(id,title){ last=document.activeElement;
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+(title||'Film')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    m.hidden=false; document.body.style.overflow='hidden'; m.querySelector('.vmodal-close').focus(); }
+  function close(){ box.innerHTML=''; m.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
+  document.addEventListener('click',e=>{ const b=e.target.closest('button[data-yt]'); if(b){ e.preventDefault(); open(b.dataset.yt,b.dataset.title);} });
+  m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('.vmodal-close')) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) close(); });
+})();
+
+/* ---------- Project index hover previews ---------- */
+(function(){
+  const sec=document.querySelector('.pindex'); if(!sec) return;
+  const vid=sec.querySelector('.pi-stage video'), img=sec.querySelector('.pi-stage img'), cur=sec.querySelector('.pi-cursor');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  sec.querySelectorAll('.pi-row').forEach(r=>{
+    r.addEventListener('mouseenter',()=>{ if(!fine) return;
+      sec.querySelectorAll('.pi-row').forEach(x=>x.classList.remove('is-active')); r.classList.add('is-active'); sec.classList.add('is-previewing');
+      if(r.dataset.video){ img.style.display='none'; vid.style.display='block'; vid.poster=r.dataset.poster; if(vid.getAttribute('src')!==r.dataset.video){vid.src=r.dataset.video;} vid.play().catch(()=>{}); }
+      else { vid.pause(); vid.style.display='none'; img.src=r.dataset.poster; img.style.display='block'; }
+      cur.textContent=r.dataset.video?'Play':'Soon'; cur.classList.add('on');
+    });
+  });
+  sec.querySelector('.pi-list').addEventListener('mouseleave',()=>{ sec.classList.remove('is-previewing'); sec.querySelectorAll('.pi-row').forEach(x=>x.classList.remove('is-active')); vid.pause(); cur.classList.remove('on'); });
+  if(fine) addEventListener('mousemove',e=>{ cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px'; },{passive:true});
+})();
+
+/* ---------- Draggable filmstrip ---------- */
+(function(){
+  const t=document.querySelector('.strip-track'); if(!t) return;
+  let down=false,x0=0,s0=0,moved=0;
+  t.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true; moved=0; x0=e.clientX; s0=t.scrollLeft; });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-x0; moved=Math.max(moved,Math.abs(dx)); if(moved>5) t.classList.add('dragging'); t.scrollLeft=s0-dx; });
+  addEventListener('pointerup',()=>{ if(!down) return; down=false; setTimeout(()=>t.classList.remove('dragging'),0); });
+  t.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&e.shiftKey){ t.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+  t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){t.scrollBy({left:400,behavior:'smooth'});} if(e.key==='ArrowLeft'){t.scrollBy({left:-400,behavior:'smooth'});} });
 })();
