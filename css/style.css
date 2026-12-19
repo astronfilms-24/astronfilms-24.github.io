@@ -682,3 +682,19 @@ ul, ol { list-style: none; }
 .role::before{top:10px;left:10px;border-width:2px 0 0 2px;transform:translate(6px,6px)}
 .role::after{bottom:10px;right:10px;border-width:0 2px 2px 0;transform:translate(-6px,-6px)}
 .role:hover::before,.role:hover::after{opacity:1;transform:none}
+/* Concept frames: 3 rows, more breathing room, lime border + brighter on hover */
+.marquee{gap:28px;padding:16px 0 40px}
+.marquee .strip-frame{height:clamp(130px,16vw,230px);border-radius:4px;outline:1px solid transparent;outline-offset:-1px;transition:outline-color .35s,box-shadow .35s}
+.marquee .strip-frame:hover{outline:1px solid #E6FF40!important;box-shadow:0 0 0 1px rgba(230,255,64,.35),0 10px 40px rgba(230,255,64,.12)}
+.marquee .strip-frame img{filter:brightness(.85);transition:filter .4s}
+.marquee .strip-frame:hover img{filter:brightness(1.12)}
+.marquee-track{animation-duration:80s}
+/* Premium arrow button in the lime band */
+.cta-band .btn-arrow{background:#0B0B0B;color:#E6FF40;display:inline-flex;align-items:center;gap:14px;padding:16px 18px 16px 28px;border-radius:999px;font-weight:600;transition:gap .35s,background .3s}
+.cta-band .btn-arrow .arr{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#E6FF40;color:#0B0B0B;font-size:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cta-band .btn-arrow:hover{gap:20px;background:#000}
+.cta-band .btn-arrow:hover .arr{transform:translateX(4px) rotate(-45deg)}
+/* Careers hero video */
+.page-hero-bg video{width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+/* Contact page labels in lime */
+.lime-label{color:#E6FF40!important}
