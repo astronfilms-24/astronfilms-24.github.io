@@ -30,8 +30,7 @@
     <header id="navbar" class="navbar scrolled solid">
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="Astron Films home">
-                <img src="assets/web/brand/mark-96.png" alt="" width="34" height="34">
-                <span class="wordmark">ASTRON <span>FILMS</span></span>
+                <img src="assets/web/brand/logo-horizontal.png" alt="Astron Films" width="135" height="44">
             </a>
             <nav class="nav-menu" id="navMenu" aria-label="Main">
                 <a href="index.html" class="nav-link">Home</a>
@@ -81,10 +80,6 @@
                         <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
                         <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-                        <div class="form-group"><label for="company">Company <span class="opt">(optional)</span></label><input type="text" id="company" data-extra="Company" autocomplete="organization"></div>
-                    </div>
                     <div class="form-group"><label for="service">What would you like to make?</label>
                         <select id="service" name="service" required>
                             <option value="">Choose one</option>
@@ -96,6 +91,13 @@
                             <option value="Hybrid production">Hybrid production</option>
                             <option value="Not sure yet">Not sure yet</option>
                         </select>
+                    </div>
+                    <div class="form-group"><label for="message">Tell us about the project</label><textarea id="message" name="message" rows="4" placeholder="A few lines is enough: what it is, where it will be seen, any deadline" required></textarea></div>
+                    <details class="more">
+                        <summary>Add phone, budget or timeline <span class="opt">(optional)</span></summary>
+                    <div class="form-row">
+                        <div class="form-group"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+                        <div class="form-group"><label for="company">Company <span class="opt">(optional)</span></label><input type="text" id="company" data-extra="Company" autocomplete="organization"></div>
                     </div>
                     <div class="form-row">
                         <div class="form-group"><label for="timeline">Timeline <span class="opt">(optional)</span></label>
@@ -118,7 +120,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="form-group"><label for="message">Tell us about the project</label><textarea id="message" name="message" rows="5" placeholder="The story, where it will be seen and anything we should know" required></textarea></div>
+                    </details>
                     <button type="submit" class="btn btn-lime btn-block">Send enquiry</button>
                     <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
@@ -129,7 +131,7 @@
     <footer class="footer">
         <div class="container footer-inner">
             <a href="index.html" class="footer-logo" aria-label="Astron Films home">
-                <img src="assets/web/brand/logo-full.png" alt="Astron Films" width="120" height="105" loading="lazy">
+                <img src="assets/web/brand/logo-horizontal.png" alt="Astron Films" width="184" height="60" loading="lazy">
             </a>
             <div class="footer-cols">
                 <div>

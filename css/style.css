@@ -527,3 +527,37 @@ ul, ol { list-style: none; }
   .pi-meta{grid-column:2;font-size:11px}
 }
 .pi-title{font-size:clamp(24px,3.8vw,56px)}
+
+/* ---------- Dec 19 refinements ---------- */
+.nav-logo img{width:auto;height:44px}
+@media (max-width:640px){.nav-logo img{height:36px}}
+.footer-logo img{width:184px;height:auto}
+/* Studio statement: readable body font, Orbitron only on the lime emphasis */
+.statement{font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:clamp(20px,2.3vw,30px);line-height:1.5;letter-spacing:-.005em;color:rgba(255,255,255,.86);max-width:38ch}
+.statement .lime{font-family:Orbitron,sans-serif;font-weight:600;letter-spacing:.01em}
+/* Founder: smaller photo, black and white until hovered */
+.founder-grid{grid-template-columns:minmax(220px,320px) 1fr;align-items:center}
+.founder-photo{max-width:320px;border-radius:4px}
+.founder-photo>img{filter:grayscale(1) contrast(1.05);transform:scale(1.02);transition:filter .7s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.founder-photo:hover>img{filter:grayscale(0);transform:scale(1)}
+@media (hover:none){.founder-photo>img{filter:grayscale(0)}}
+.founder-role{color:#E6FF40}
+@media (max-width:900px){.founder-photo{max-width:260px}}
+/* Trust cards */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3A3636;border:1px solid #3A3636;margin-top:40px}
+.trust-card{background:#0B0B0B;padding:34px 30px 38px;transition:background .4s}
+.trust-card:hover{background:#151414}
+.trust-card h3{font-family:Inter,sans-serif;font-weight:600;font-size:19px;margin:0 0 12px;color:#fff;position:relative;padding-top:22px}
+.trust-card h3::before{content:"";position:absolute;top:0;left:0;width:28px;height:2px;background:#E6FF40;transition:width .5s}
+.trust-card:hover h3::before{width:56px}
+.trust-card p{color:#A8A3A3;font-size:15.5px;line-height:1.65;margin:0}
+@media (max-width:980px){.trust-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.trust-grid{grid-template-columns:1fr}}
+.section-lead{color:rgba(255,255,255,.78);font-size:17px;line-height:1.7;max-width:62ch;margin-top:18px}
+/* Optional details on contact form */
+.more{border:1px solid #3A3636;border-radius:4px;padding:0 18px;margin:4px 0 22px}
+.more summary{cursor:pointer;padding:16px 0;color:#fff;font-size:15px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";color:#E6FF40;margin-right:10px;font-weight:600}
+.more[open] summary::before{content:"\2212"}
+.more[open]{padding-bottom:6px}
