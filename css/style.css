@@ -731,3 +731,14 @@ ul, ol { list-style: none; }
 @keyframes logoloop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .logo-hardikgajjar img{height:112px}
 @media(max-width:640px){.logo-hardikgajjar img{height:78px}}
+
+/* Key art */
+.keyart{background:radial-gradient(60% 70% at 30% 50%,rgba(214,255,0,.06),transparent 70%)}
+.keyart-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.keyart-poster{margin:0;border:1px solid rgba(214,255,0,.25);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.keyart-poster img{display:block;width:100%;height:auto;transition:transform .8s ease}
+.keyart-poster:hover img{transform:scale(1.03)}
+.keyart-tag{color:#d6ff00;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 18px}
+.keyart-desc{max-width:520px;opacity:.85;line-height:1.7}
+.keyart-rel{opacity:.55;font-size:14px;margin-top:22px}
+@media (max-width:760px){.keyart-grid{grid-template-columns:1fr}.keyart-poster{max-width:420px}}
