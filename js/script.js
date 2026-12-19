@@ -112,7 +112,7 @@
     }
 
     // Forms: enquiry and careers (sent to the Google Apps Script)
-    var scriptURL = 'https://script.google.com/macros/s/AKfycbylaVk0t-G8ONYTOTFDXBtnFGuIiE-Q494C1tGXvxVA-v-ccxsHH97DjRgKrQ4DGzlm/exec';
+    var scriptURL = 'https://script.google.com/macros/s/AKfycbwZnEVqkoosg3neIbo2v0nYbUbB6_RhAhbkNxboK7Qj5J7_zGiv9BDoBtyqWEpdcmDl/exec';
     document.querySelectorAll('.js-form').forEach(function (form) {
         var statusEl = form.querySelector('.form-status');
         form.addEventListener('submit', function (e) {
