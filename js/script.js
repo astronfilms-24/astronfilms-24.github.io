@@ -157,11 +157,11 @@
 (function(){
   const m=document.getElementById('vmodal'); if(!m) return;
   const box=m.querySelector('.vmodal-frame'); let last=null;
-  function open(id,title){ last=document.activeElement;
+  function open(id,title,vert){ last=document.activeElement; box.classList.toggle('is-vertical',!!vert);
     box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+(title||'Film')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     m.hidden=false; document.body.style.overflow='hidden'; m.querySelector('.vmodal-close').focus(); }
   function close(){ box.innerHTML=''; m.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
-  document.addEventListener('click',e=>{ const b=e.target.closest('button[data-yt]'); if(b){ e.preventDefault(); open(b.dataset.yt,b.dataset.title);} });
+  document.addEventListener('click',e=>{ const b=e.target.closest('button[data-yt]'); if(b){ e.preventDefault(); open(b.dataset.yt,b.dataset.title,b.dataset.vertical);} });
   m.addEventListener('click',e=>{ if(e.target===m||e.target.closest('.vmodal-close')) close(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) close(); });
 })();

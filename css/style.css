@@ -577,3 +577,11 @@ ul, ol { list-style: none; }
 .who-list li:hover strong{color:#E6FF40}
 .who-list li:hover span{color:#fff}
 @media (max-width:900px){.founder-grid{grid-template-columns:1fr}.founder-text{min-width:0}}
+/* Clients */
+.clients{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px);border-top:1px solid #3A3636;border-bottom:1px solid #3A3636}
+.client-list{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:18px 64px;align-items:baseline}
+.client-list li{display:flex;flex-direction:column;gap:6px}
+.client-list strong{font-family:Orbitron,sans-serif;font-weight:600;font-size:clamp(20px,2.4vw,32px);letter-spacing:.02em;color:rgba(255,255,255,.88);transition:color .3s}
+.client-list span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#A8A3A3}
+.client-list li:hover strong{color:#E6FF40}
+.vmodal-frame.is-vertical{width:auto;height:min(86vh,1000px);aspect-ratio:9/16}
