@@ -748,3 +748,4 @@ ul, ol { list-style: none; }
 @media (max-width:820px){.nav-menu.open{height:100vh;height:100dvh}body:has(.nav-menu.open){overflow:hidden}}
 @media (max-width:820px){.footer-cols a{display:inline-block;padding:9px 0}.pi-meta{font-size:12px}.footer-bottom a{display:inline-block;padding:8px 0}}
 @media (max-width:820px){.nav-menu.open{background:#0b0b0b}.navbar:has(.nav-menu.open) .nav-logo{position:relative;z-index:2}}
+@media (max-width:820px){.contact-grid .contact-form{order:-1}}
