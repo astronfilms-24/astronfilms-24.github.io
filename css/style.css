@@ -749,3 +749,8 @@ ul, ol { list-style: none; }
 @media (max-width:820px){.footer-cols a{display:inline-block;padding:9px 0}.pi-meta{font-size:12px}.footer-bottom a{display:inline-block;padding:8px 0}}
 @media (max-width:820px){.nav-menu.open{background:#0b0b0b}.navbar:has(.nav-menu.open) .nav-logo{position:relative;z-index:2}}
 @media (max-width:820px){.contact-grid .contact-form{order:-1}}
+/* media protection */
+img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.strip-frame,.svc-card,.trust-card,.founder-photo,.keyart-poster,.pi-stage,.hero,.page-hero{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.strip-frame::after,.keyart-poster::after,.founder-photo::after{content:"";position:absolute;inset:0;z-index:1;background:transparent}
+.strip-frame,.keyart-poster,.founder-photo{position:relative}

@@ -201,3 +201,14 @@
 (function(){const el=document.querySelector('[data-tc]');if(!el)return;const t0=performance.now();
 function p(n){return String(n).padStart(2,'0')}
 (function tick(){const f=Math.floor((performance.now()-t0)/1000*24);el.textContent=p(Math.floor(f/86400))+':'+p(Math.floor(f/1440)%60)+':'+p(Math.floor(f/24)%60)+':'+p(f%24);requestAnimationFrame(tick)})();})();
+
+/* Media protection: discourage saving images and videos (desktop + mobile) */
+(function(){
+  var isMedia=function(el){return el&&el.closest&&el.closest('img,video,picture,.pi-stage,.strip-frame,.lb-img,.keyart-poster,.svc-card,.trust-card,.founder-photo,.hero,.page-hero');};
+  document.addEventListener('contextmenu',function(e){if(isMedia(e.target)){e.preventDefault();}},{capture:true});
+  document.addEventListener('dragstart',function(e){if(isMedia(e.target)){e.preventDefault();}},{capture:true});
+  var lock=function(v){v.setAttribute('controlslist','nodownload noplaybackrate noremoteplayback');v.setAttribute('disablepictureinpicture','');v.setAttribute('disableremoteplayback','');v.disablePictureInPicture=true;};
+  document.querySelectorAll('video').forEach(lock);
+  new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.tagName==='VIDEO')lock(n);else if(n.querySelectorAll)n.querySelectorAll('video').forEach(lock);});});}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||(k==='u'&&!e.shiftKey))){e.preventDefault();}});
+})();
